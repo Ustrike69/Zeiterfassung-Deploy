@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  zeiterfassung:
+    image: ghcr.io/ustrike69/zeiterfassung:latest
+    container_name: zeiterfassung
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - zeiterfassung_data:/data
+    environment:
+      # PFLICHT: Zufälligen String setzen (z.B. openssl rand -hex 32)
+      - SECRET_KEY=bitte-aendern-zufaelliger-string
+      # Datenbank
+      - ZEITERFASSUNG_DB=/data/zeiterfassung.db
+      - BACKUPS_DIR=/data/backups
+      # Optional: E-Mail Export
+      - MAIL_SERVER=
+      - MAIL_PORT=587
+      - MAIL_USERNAME=
+      - MAIL_PASSWORD=
+      - MAIL_FROM=
+      # Optional: Telegram Bot
+      - TELEGRAM_BOT_TOKEN=
+      - ANTHROPIC_API_KEY=
+      # Optional: Telegram Admin IDs (kommagetrennt)
+      - TELEGRAM_ADMIN_IDS=
+
+volumes:
+  zeiterfassung_data:
